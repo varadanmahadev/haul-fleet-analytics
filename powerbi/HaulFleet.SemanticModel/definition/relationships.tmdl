@@ -1,0 +1,9 @@
+relationship losses_trips
+	crossFilteringBehavior: bothDirections
+	fromColumn: Losses.'Cycle ID'
+	toColumn: Trips.'Cycle ID'
+
+relationship trips_trucks
+	fromColumn: Trips.Truck
+	toColumn: Trucks.Truck
+

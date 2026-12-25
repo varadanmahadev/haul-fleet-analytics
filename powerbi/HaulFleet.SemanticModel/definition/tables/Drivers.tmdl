@@ -1,0 +1,27 @@
+table Drivers
+	lineageTag: 86d26ea9-4ace-41e0-bad6-8aab03903c42
+
+	column Driver
+		dataType: string
+		lineageTag: e13152ee-17cb-4a67-acd0-57ade5ff8685
+		summarizeBy: none
+		sourceColumn: Driver
+
+	column Weight
+		dataType: double
+		isHidden
+		lineageTag: 1d44d03a-6d67-4893-a771-5bdd73658918
+		summarizeBy: none
+		sourceColumn: Weight
+
+	partition Drivers = m
+		mode: import
+		source =
+				let
+				    Raw = Binary.Decompress(Binary.FromText("VY7LDoIwEEX3/Yr5AGJaynPPwrWSuG7KoI3Q0Xbq90sIGFzenDlzbxfcB0N2Q3d/sOgwsvOGHflMnmTe1IU4UwoRovMWIeCYcFpRVWpxXZDFNRa5Fhe06BleZrkkD4ESb1DWog/JPiOMgWaIP081qtwREwz//aqS+f71nTAhGD7Kuqh2+dinlGxF72bcVk8mMkxkhhVK1Yov", BinaryEncoding.Base64), Compression.Deflate),
+				    Rows = Table.PromoteHeaders(Csv.Document(Raw, [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]), [PromoteAllScalars = true]),
+				    Blanks = Table.ReplaceValue(Rows, "", null, Replacer.ReplaceValue, Table.ColumnNames(Rows)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"Driver", type text}, {"Weight", type number}}, "en-US")
+				in
+				    Typed
+

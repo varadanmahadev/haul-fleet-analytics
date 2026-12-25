@@ -1,0 +1,56 @@
+{
+  "chosen_model": "Gradient boosting (6 leaves, 300 rounds)",
+  "validation_average_precision": {
+    "Logistic regression": 0.23435802555792734,
+    "Gradient boosting (6 leaves, 150 rounds)": 0.24885872658366076,
+    "Gradient boosting (6 leaves, 300 rounds)": 0.25120492066536815,
+    "Gradient boosting (12 leaves, 150 rounds)": 0.24700362517612004,
+    "Gradient boosting (12 leaves, 300 rounds)": 0.24996506463838372
+  },
+  "train_trips": 16703,
+  "test_trips": 5552,
+  "test_late_rate": 0.0925792507204611,
+  "auc_95_interval": [
+    0.7009902628959254,
+    0.7443950194559377
+  ],
+  "brier": 0.0788718822443499,
+  "brier_no_model": 0.08430697477490355,
+  "mean_predicted": 0.10788012554280743,
+  "calibration": [
+    {
+      "predicted": 0.025436856261756555,
+      "actual": 0.012968299711815562
+    },
+    {
+      "predicted": 0.0453631868284156,
+      "actual": 0.03602305475504323
+    },
+    {
+      "predicted": 0.0592079012270415,
+      "actual": 0.0446685878962536
+    },
+    {
+      "predicted": 0.07366677247323274,
+      "actual": 0.07204610951008646
+    },
+    {
+      "predicted": 0.09342686002298879,
+      "actual": 0.07636887608069164
+    },
+    {
+      "predicted": 0.12029889810977669,
+      "actual": 0.10806916426512968
+    },
+    {
+      "predicted": 0.16263144039633395,
+      "actual": 0.138328530259366
+    },
+    {
+      "predicted": 0.28300908902291333,
+      "actual": 0.2521613832853026
+    }
+  ],
+  "high_cut": 0.21811905445052276,
+  "medium_cut": 0.12364917167538018
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "HaulFleet"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "2dd64915-29ca-4cb4-9d1c-0c532f46bb37"
+  }
+}

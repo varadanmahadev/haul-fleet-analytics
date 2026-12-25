@@ -1,0 +1,35 @@
+table Trucks
+	lineageTag: 083c9d17-2ae6-4257-868c-73e1830c5aee
+
+	column Truck
+		dataType: string
+		isKey
+		lineageTag: 57157f48-a011-4504-b366-58460b001f39
+		summarizeBy: none
+		sourceColumn: Truck
+
+	column Availability
+		dataType: double
+		isHidden
+		lineageTag: 55fc20f6-69dd-4a00-92de-bbd7441f7d14
+		summarizeBy: none
+		sourceColumn: Availability
+
+	column Performance
+		dataType: double
+		isHidden
+		lineageTag: ee084e7f-e3bb-4513-94cb-7bca61d1621b
+		summarizeBy: none
+		sourceColumn: Performance
+
+	partition Trucks = m
+		mode: import
+		source =
+				let
+				    Raw = Binary.Decompress(Binary.FromText("dVTLTgMxDLzzLRVKnDh2jkh8AIf+QKmKVFFAqgCJv6eZiboLSfew0voxHo/t3Z6/9q+bh+/d8bR7Pp6Onz+bp8P55eP8tnvfH+4et5qDbcJ9dbyDNpNobB+RplDXT/NHg98UUTr4RULzZLgzLIB3SasiVlBXboFE5BdEicCUWkV3ZDRDIkUSSYaYUq/cvU5gDbCVIGQSWoobyZEvySs7HBUQJ62/+Cg5BudAOWUM7n5oQN4UuDSLohVXxoBdvoxjeeLSQwoglEBb2AOk82D/y3Z5I9ulvGOH2mZoAsXNyIHyg22apERwNJ9Iw7VoJQ06T0dTjBuD/A6JYjkPbcuoc4qtYXNdZIk2W68FP0LikiC0O7ssy05lrFms2Oc6it93LvtCPHFVIxcEtS4btk6kFui1pKWK1MIPpHC/A4HHETIjIaMCJBEDtAtHQHKRxygjeZ1cdoASemvEuGDHIlzwRz+58P+ghSl6SzznCPx61Ll3fTNjcolM55z7OHjJNHVtHbxzWa1WJzlW6dcDElSidwJEq5hc5q9Dyqo6g3QpXvpQhHJNLpgTUuBydJNd8UaL/7Wc7n4B", BinaryEncoding.Base64), Compression.Deflate),
+				    Rows = Table.PromoteHeaders(Csv.Document(Raw, [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]), [PromoteAllScalars = true]),
+				    Blanks = Table.ReplaceValue(Rows, "", null, Replacer.ReplaceValue, Table.ColumnNames(Rows)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"Truck", type text}, {"Availability", type number}, {"Performance", type number}}, "en-US")
+				in
+				    Typed
+

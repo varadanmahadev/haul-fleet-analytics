@@ -1,0 +1,6 @@
+__pycache__/
+.env
+**/.pbi/
+*.zip
+*.tgz
+_to_delete/

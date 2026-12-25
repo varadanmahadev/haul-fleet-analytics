@@ -1,0 +1,142 @@
+table 'Key Measures'
+	lineageTag: 2d65b0e3-643f-4435-87a6-d8388be3abd8
+
+	measure 'Trip Count' = COUNTROWS ( Trips )
+		formatString: #,0
+		lineageTag: 28a461ed-a4a6-48f8-8519-8c589186480e
+
+	measure 'Tonnes Hauled' = SUM ( Trips[Tonnes] )
+		formatString: #,0
+		lineageTag: 136e9265-89a1-456f-9485-2603e1a90a62
+
+	measure 'Trip Hours' = SUM ( Trips[Minutes] ) / 60
+		formatString: #,0
+		lineageTag: 98cc9eeb-7350-47ea-a0c9-f83b103ac5d9
+
+	measure 'Late Trips' = SUM ( Trips[Late] )
+		formatString: #,0
+		lineageTag: 35e8b5eb-a695-406f-aefc-732c134e50e9
+
+	measure 'Late %' = DIVIDE ( [Late Trips], [Trip Count] )
+		formatString: 0.0%
+		lineageTag: 8b784bfc-1afc-4bd3-8e49-f2e17285e681
+
+	measure 'Lost Hours' = SUM ( Trips[Lost Minutes] ) / 60
+		formatString: #,0
+		lineageTag: 15273fae-ab57-4de7-9c53-314488cef124
+
+	measure 'Lost Time %' = DIVIDE ( [Lost Hours], [Trip Hours] )
+		formatString: 0.0%
+		lineageTag: 3181ed13-6660-418f-8121-bc71bbd88617
+
+	measure 'Tonnes per Hour' = DIVIDE ( [Tonnes Hauled], [Trip Hours] )
+		formatString: #,0
+		lineageTag: a917871a-d503-40f6-b74a-ce7236d787a7
+
+	measure 'Hours Lost by Cause' = SUM ( Losses[Lost Min] ) / 60
+		formatString: #,0
+		lineageTag: 89348d82-e9cb-4cbc-b924-c772e793930e
+
+	measure 'Average Queue (min)' = AVERAGE ( Trips[Queue Minutes] )
+		formatString: 0.0
+		lineageTag: 45902c48-fd96-4806-a716-25e415347887
+
+	measure 'Queue Hours' = SUM ( Trips[Queue Minutes] ) / 60
+		formatString: #,0
+		lineageTag: cdae325b-618d-4740-964b-593a6f2e869c
+
+	measure 'Usual Minutes' = DIVIDE ( SUM ( Trips[Typical Minutes] ), [Trip Count] )
+		formatString: 0.0
+		lineageTag: 706008be-9f21-477e-a8c7-c66912089c5f
+
+	measure 'Hours Lost, Top Routes' = IF ( RANKX ( ALLSELECTED ( Trips[Route] ), [Lost Hours] ) <= 12, [Lost Hours] )
+		formatString: 0.0
+		lineageTag: e1b49b00-ef3d-4db6-ae13-964e2f5824b1
+
+	measure 'Hours Lost, Top Trucks' = IF ( RANKX ( ALLSELECTED ( Trips[Truck] ), [Lost Hours] ) <= 12, [Lost Hours] )
+		formatString: 0.0
+		lineageTag: df74da74-3a50-4173-ae8a-70d363f8b6e1
+
+	measure 'Truck Availability' = AVERAGE ( Trucks[Availability] )
+		formatString: 0%
+		lineageTag: 9eb1b820-5437-4c17-b159-4f3c1a70f448
+
+	measure 'Truck Performance' = AVERAGE ( Trucks[Performance] )
+		formatString: 0.0%
+		lineageTag: 5186065d-4a1c-49da-8cde-dd4b7bec55eb
+
+	measure 'Late Trips Caught' = SUM ( Gains[Found] ) / 100
+		formatString: 0%
+		lineageTag: 4c0658a4-ee0e-4347-81b4-7cfacadc4eac
+
+	measure 'Picked at Random' = SUM ( Gains[Random] ) / 100
+		formatString: 0%
+		lineageTag: b406dd5d-64ed-4d31-94fd-4ea20a032253
+
+	measure 'Driver Weight' = SUM ( Drivers[Weight] )
+		formatString: 0.000
+		lineageTag: bacc94d3-f3b9-4022-85b8-77cf13f92dd6
+
+	measure 'Scored Trips' = COUNT ( Trips[Risk] )
+		formatString: #,0
+		lineageTag: 465aef94-1008-4f79-a1c8-0c04e67e9ba7
+
+	measure 'High Risk Trips' = CALCULATE ( [Trip Count], KEEPFILTERS ( Trips[Risk Band] = "High" ) )
+		formatString: #,0
+		lineageTag: 068fc53c-81f1-4886-81ce-a857269f5225
+
+	measure 'Late % in Band' = CALCULATE ( [Late %], KEEPFILTERS ( NOT ISBLANK ( Trips[Risk Band] ) ) )
+		formatString: 0%
+		lineageTag: a4497deb-f649-4d64-8189-fbd20ab92cc4
+
+	measure 'Late % of High Risk' = CALCULATE ( [Late %], KEEPFILTERS ( Trips[Risk Band] = "High" ) )
+		formatString: 0%
+		lineageTag: 4e8ba0dc-72bc-4d2b-8f02-e0b022603e45
+
+	measure 'Late % of All Scored' = CALCULATE ( [Late %], KEEPFILTERS ( NOT ISBLANK ( Trips[Risk Band] ) ) )
+		formatString: 0%
+		lineageTag: cb48c69a-03ea-4936-8d4f-47b74ab17c8c
+
+	measure 'Share Caught in High Risk' = DIVIDE ( CALCULATE ( [Late Trips], KEEPFILTERS ( Trips[Risk Band] = "High" ) ), CALCULATE ( [Late Trips], KEEPFILTERS ( NOT ISBLANK ( Trips[Risk Band] ) ) ) )
+		formatString: 0%
+		lineageTag: 2caa5ccc-e6ae-4759-b277-b0a74a99d035
+
+	measure 'Trip Risk' = CALCULATE ( MAX ( Trips[Risk] ), KEEPFILTERS ( Trips[Risk Band] = "High" ) )
+		formatString: 0%
+		lineageTag: fcd87f56-b9a6-4524-aff4-e29142751162
+
+	measure 'Actual Minutes' = CALCULATE ( AVERAGE ( Trips[Minutes] ), KEEPFILTERS ( Trips[Risk Band] = "High" ) )
+		formatString: 0
+		lineageTag: 0ee64da3-6f43-4415-8e1c-1d1240412bf3
+
+	measure 'Usual for Route' = CALCULATE ( AVERAGE ( Trips[Typical Minutes] ), KEEPFILTERS ( Trips[Risk Band] = "High" ) )
+		formatString: 0
+		lineageTag: c4fa61ad-e168-409b-a64e-8fa0d2f43658
+
+	measure 'Cause Colour' = SWITCH ( SELECTEDVALUE ( Losses[Cause] ), "No cause recorded", "#b4bcb8", "Queue at shovel", "#d9542b", "Refuelling", "#d9542b", "#008f7e" )
+		isHidden
+		lineageTag: 489627bd-bd93-45d5-a451-8ab47a0f2953
+
+	measure 'Refuel Colour' = IF ( SELECTEDVALUE ( Trips[Hours Since Refuel] ) IN { "24-30 h", "30+ h" }, "#d9542b", "#008f7e" )
+		isHidden
+		lineageTag: e5a50dd9-d3f3-463e-83db-145beea0dcaf
+
+	measure 'Queue Colour' = IF ( [Average Queue (min)] >= 3.5, "#d9542b", "#008f7e" )
+		isHidden
+		lineageTag: 7e988d9a-909d-4a9f-a5fd-86353863bd2f
+
+	column Placeholder
+		dataType: string
+		isHidden
+		lineageTag: ed1b09a7-2b34-4e7c-9974-ec973585aa23
+		summarizeBy: none
+		sourceColumn: Placeholder
+
+	partition 'Key Measures' = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Placeholder = text], {})
+				in
+				    Source
+

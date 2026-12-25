@@ -1,0 +1,16 @@
+feature,auc_drop
+destination,0.02874
+hours_since_refuel,0.02653
+source,0.02423
+route_pace_1h,0.02407
+trucks_from_source,0.01815
+trucks_to_destination,0.01602
+source_queue_1h,0.01346
+trucks_on_route,0.01109
+min_since_load,0.01019
+hour,0.00936
+units_stopped,0.00671
+source_pace_1h,0.00088
+truck_delays_3h,0.00058
+units_loading,0.0
+typical_min,-0.00148

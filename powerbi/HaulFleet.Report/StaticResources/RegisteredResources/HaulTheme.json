@@ -1,0 +1,16 @@
+{
+  "name": "HaulTheme",
+  "dataColors": [
+    "#008f7e",
+    "#d9542b",
+    "#d9a13b",
+    "#5a7d9a",
+    "#8a6fa8",
+    "#7a8f3c",
+    "#b4bcb8",
+    "#1c2321"
+  ],
+  "background": "#ffffff",
+  "foreground": "#1c2321",
+  "tableAccent": "#008f7e"
+}

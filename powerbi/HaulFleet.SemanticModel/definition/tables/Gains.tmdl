@@ -1,0 +1,34 @@
+table Gains
+	lineageTag: e95337ea-d634-47ee-b00d-5a4007705821
+
+	column Checked
+		dataType: int64
+		lineageTag: bd32f41a-9705-405f-90a5-588127ae5b5b
+		summarizeBy: none
+		sourceColumn: Checked
+
+	column Found
+		dataType: double
+		isHidden
+		lineageTag: e32f6e6b-845a-4c25-bd6f-35188cd9fe15
+		summarizeBy: none
+		sourceColumn: Found
+
+	column Random
+		dataType: double
+		isHidden
+		lineageTag: 208f3172-cf94-4ede-b506-2c495792a487
+		summarizeBy: none
+		sourceColumn: Random
+
+	partition Gains = m
+		mode: import
+		source =
+				let
+				    Raw = Binary.Decompress(Binary.FromText("FY87bkQxDAN7noUw5A8tqw6QA+QGQd4CAYLsVrl/+Aq7GI8p8e378fXzuPj++nte/Ph8Xq9fBKP5QOy7iUIPjmqDPdDFmW2xCyO45PcRGLZGSw5hBlVtcgamuOWkKazgLrsrsMQcDluCgpltU54lnmhFCTt47m87sE1P645BBqu3wwykWNM7pHBMZeEEjml6hyOU6bFbgTItu3W3CDe4q/nGPw==", BinaryEncoding.Base64), Compression.Deflate),
+				    Rows = Table.PromoteHeaders(Csv.Document(Raw, [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]), [PromoteAllScalars = true]),
+				    Blanks = Table.ReplaceValue(Rows, "", null, Replacer.ReplaceValue, Table.ColumnNames(Rows)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"Checked", Int64.Type}, {"Found", type number}, {"Random", type number}}, "en-US")
+				in
+				    Typed
+

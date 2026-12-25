@@ -1,0 +1,4 @@
+model,auc,average_precision,late_rate_in_top_10pct,late_trips_found_in_top_10pct
+Route late rate (no model),0.6026,0.1196,0.1279,0.1381
+Logistic regression,0.6909,0.1963,0.2414,0.2607
+"Gradient boosting (6 leaves, 300 rounds)",0.7251,0.2241,0.2703,0.2918

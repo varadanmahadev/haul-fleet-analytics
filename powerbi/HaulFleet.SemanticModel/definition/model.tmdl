@@ -1,0 +1,23 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IE
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["Trips","Losses","Trucks","Drivers","Gains","Key Measures"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table Trips
+ref table Losses
+ref table Trucks
+ref table Drivers
+ref table Gains
+ref table 'Key Measures'
+
+ref cultureInfo en-US
+

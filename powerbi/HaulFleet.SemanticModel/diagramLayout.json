@@ -1,0 +1,100 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 852.38305001469348,
+            "y": 25
+          },
+          "nodeIndex": "Key Measures",
+          "nodeLineageTag": "2d65b0e3-643f-4435-87a6-d8388be3abd8",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1136.3830500146935,
+            "y": 111
+          },
+          "nodeIndex": "Drivers",
+          "nodeLineageTag": "86d26ea9-4ace-41e0-bad6-8aab03903c42",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1420.3830500146935,
+            "y": 99
+          },
+          "nodeIndex": "Gains",
+          "nodeLineageTag": "e95337ea-d634-47ee-b00d-5a4007705821",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 618.38305001469359,
+            "y": 16.155302040154282
+          },
+          "nodeIndex": "Losses",
+          "nodeLineageTag": "bda7bfea-10f9-4b20-9d3f-fbb034d72cfa",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 334.20156119318517,
+            "y": -24.999999999999972
+          },
+          "nodeIndex": "Trips",
+          "nodeLineageTag": "4dfa6f56-d685-45cd-bb6d-c626610d2eee",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 46.140412819754275
+          },
+          "nodeIndex": "Trucks",
+          "nodeLineageTag": "083c9d17-2ae6-4257-868c-73e1830c5aee",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}
